@@ -11,7 +11,7 @@ function filmPrime(){if(filmDone||film||FV.dataset.err)return;FV.volume=0;FV.pla
 function filmWanted(was){if(filmDone||run!==1||was>0)return false;if(solo)return true;const q=mate?.presence;return !q||!(q.st>0)||!!q.f&&!q.f.d}
 function filmStart(){film={r:false,on:false,x:false,w:0,held:0,free:false,pub:0,err:!!FV.dataset.err};FV.volume=.8;FV.muted=muted;$('film').hidden=false;$('film').classList.remove('out');$('fs').hidden=true;$('skip').focus({preventScroll:true});filmLabel()}
 function filmEnd(cut){if(!film)return;film=null;filmDone=true;FV.pause();$('skip').blur();save();touch();if(cut){$('film').hidden=true;return}
- trans=transMax*.8;sfx('curtain');$('film').classList.add('out');setTimeout(()=>{$('film').hidden=true;FV.removeAttribute('src');FV.load()},950)} // fades onto the closed curtains, which then open
+ trans=transMax-.95;sfx('curtain');$('film').classList.add('out');setTimeout(()=>{$('film').hidden=true;FV.removeAttribute('src');FV.load()},950)} // fades onto the closed curtains, which then open
 function filmPlay(){film.on=true;FV.play().catch(e=>{if(!film||e.name!=='NotAllowedError')return;FV.muted=true;$('fs').hidden=false;FV.play().catch(()=>{if(film)film.err=true})})}
 function filmLabel(){const f=mateFilm(),him=NAME[opp(role)],two=!solo&&mate;
  const s=!two?'Skip film':film.x&&!f?.x?`Skip film (1 of 2)`:f?.x&&!film.x?`${him} wants to skip. Skip?`:'Skip film';if($('skip').textContent!==s)$('skip').textContent=s;$('skip').setAttribute('aria-pressed',film.x);
