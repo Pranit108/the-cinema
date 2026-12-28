@@ -8,7 +8,7 @@ let spk=null,queue=[],introAt=0,introWait=0,okd='';
 function lineEl(tag,w,t,extra){const d=document.createElement(tag),[nm,c]=SPK[w]||SPK.info;if(nm){const b=document.createElement('b');b.className='sp-'+c;b.textContent=extra?nm.replace(':',' wrote:'):nm;d.append(b,' ')}d.append(t);return d}
 function logLine(w,t,wrote){if(w==='info')return;const d=lineEl('div',w,t,wrote);if(wrote)d.className='wrote';const end=talkLog.scrollHeight-talkLog.scrollTop-talkLog.clientHeight<40;talkLog.append(d);while(talkLog.children.length>120)talkLog.firstChild.remove();if(end)talkLog.scrollTop=1e6}
 // key: story lines are never dropped, urgent lines go first, the rest are dropped if they'd come too late to make sense
-const STORY=['mid','hi','vent0','two','three','story'],URGENT=['light','jump','trip'];
+const STORY=['mid','hi','vent0','two','three','story','phone1','phone1b','phone2'],URGENT=['light','jump','trip'];
 function caption(w,t,key,quiet){if(!t)return;if(!quiet)logLine(w,t);const c={w,t,key,a:0,q:0};
  if(w==='hint'||w==='info'||URGENT.includes(key)){queue=queue.filter(q=>q.w!==w||STORY.includes(q.key));queue.unshift(c);if(spk&&(w==='hint'||w==='info'||!STORY.includes(spk.key)))spk.cut=true}else queue.push(c)}
 function talkClear(){spk=null;queue=[];talkBox.replaceChildren()}

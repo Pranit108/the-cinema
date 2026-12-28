@@ -2,7 +2,7 @@
 // Each player publishes f: k step, r ready, t position, x wants to move on (skip, or Start), d done.
 // While a film plays, whoever is ahead waits; nobody jumps.
 const INTROS=[]; // add the files here when they arrive, for example 'film/intro-nora.mp4'
-const SHOW=[{v:'film/last-showing.mp4',n:'film'},{start:true},...INTROS.map(v=>({v,n:'intro'}))];
+const SHOW=[{v:'film/opening-v3.mp4',n:'film'},{start:true},...INTROS.map(v=>({v,n:'intro'}))];
 let film=null,filmDone=false;
 const FV=document.getElementById('fv');
 addEventListener('load',()=>{FV.preload='auto'});

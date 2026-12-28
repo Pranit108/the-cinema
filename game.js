@@ -34,13 +34,13 @@ function onPeers(peers){
  if(q.st===st&&q.s&&typeof q.s==='object'){const f=FRESH[st][q.role],o=S[q.role];for(const k in f){const v=q.s[k];if(typeof v===typeof f[k]&&(typeof v!=='number'||Number.isFinite(v))&&(!Array.isArray(f[k])||Array.isArray(v)))o[k]=v}}
  if(q.k&&typeof q.k==='object')for(const k of role==='n'?['sheets']:['trips','cat','time'])if(Number.isFinite(q.k[k]))stats[k]=q.k[k];
  const id=mate.peer;if(heard.id!==id){Object.assign(heard,{id,say:Array.isArray(q.say)?q.say.at(-1)?.i||0:0,react:q.react?.i||0,peek:q.peek?.i||0,chat:0})}
- if(Array.isArray(q.say))for(const c of q.say)if(c&&c.i>heard.say){heard.say=c.i;caption(c.w==='n'?'n':'e',String(c.t).slice(0,160),String(c.k||''))}
+ if(Array.isArray(q.say))for(const c of q.say)if(c&&c.i>heard.say){heard.say=c.i;if(c.k==='phone1')PH.j1=true;if(c.k==='phone2')PH.j2=true;caption(c.w==='n'?'n':'e',String(c.t).slice(0,160),String(c.k||''))}
  if(q.react?.i>heard.react){heard.react=q.react.i;sticker(String(q.react.t).slice(0,20),q.role)}
  if(q.peek?.i>heard.peek){heard.peek=q.peek.i;peekIn=q.peek.d===1?2.6:6;peekBig=q.peek.d!==1;sfx('peek')}
  if(Array.isArray(q.chat))for(const c of q.chat)if(c&&c.i>heard.chat){heard.chat=c.i;note(q.role,String(c.t).slice(0,140))}}
 function lobby(others){for(const r of['n','e'])$(r).disabled=others.some(p=>p.presence.role===r);
  if(!$('menu').hidden&&!role)$('net').textContent=others.length?(others.length>1?'Two detectives are already playing.':NAME[others[0].presence.role]+' is waiting for you.'):NET.hosted?(NET.joined?'Connected. Pick your detective.':'Send your partner the link, then pick your detective.'):'Connected. Send this page to your partner and each pick a detective.'}
-async function connect(){try{const r=NET.hosted?await NET.open():await Promise.race([window.claude?.use?window.claude.use('room'):null,new Promise(q=>setTimeout(()=>q(null),65000))]);if(!r)throw 0;room=r;
+async function connect(){try{const r=NET.hosted?await NET.open():await Promise.race([window.claude?.use?window.claude.use('room'):null,new Promise(q=>setTimeout(()=>q(null),65000))]);if(!r)throw 0;room=r;r.onVoice?.((from,m,direct)=>{if(mate&&from===mate.peer)voiceIn(m,direct)});
   r.onPeers(c=>onPeers(c.peers),()=>{room=null;mate=null;netFail=true;offline()});lobby([]);if(role)pub(true)}catch{netFail=true;offline()}}
 const offline=()=>{$('net').textContent=''+(NET.hosted?'Couldn’t reach the network that links two players. Refresh to try again, or try it alone.':'Two-player link isn’t available in this view. You can still try it alone.');if(!solo)$('n').disabled=$('e').disabled=true};
 const save=()=>{try{sessionStorage.cin2=JSON.stringify({role,run,st,seq,code:NET.code,film:filmDone})}catch{}};
@@ -52,7 +52,6 @@ let stickers=[],peekIn=0,peekBig=true,peekOut=0,said={};
 function say(w,t,key){if(key){if(said[key]>T)return;said[key]=T+(key==='light'?14:26)}caption(w,t,key);out.say=[...(out.say||[]).slice(-2),{i:tick(),w,t,k:key||''}];touch()}
 function sticker(t,w){stickers.push({t,w,a:0});sfx('react')}
 function flash(){if(solo)return;out.peek={i:tick(),d:1};touch()} // small peek when I change your room
-function note(w,t){logLine(w,t,true);talkLog.scrollTop=1e6;if(w!==role&&$('pad').hidden){caption(w,t,'note',true);$('note').classList.add('gold')}sfx('note')}
 
 /* ---------- sound. Files from audio/ replace the stand-ins when they arrive ---------- */
 let ac=null,master=null,muted=false,noise=null;const last={};
@@ -271,12 +270,12 @@ function overlay(g,t){
  if(trans>0&&st===4){rect(g,0,0,W,H,`rgba(5,2,4,${clamp(trans/1.6,0,1)})`)}
  if(st&&st<5&&!linked()){rect(g,0,0,W,H,'#12030ccc');text(g,NAME[opp(role)]+' dropped out. Waiting for them to come back.',960,540,44,'#ffe9c9')}}
 let slowT=0,sharp=1;function pace(d){slowT=d>.024?slowT+d:Math.max(0,slowT-d*.5);if(slowT>1.5&&sharp>.5){sharp-=.2;slowT=0;fit()}}
-function fit(){const m=$('main'),w=m.clientWidth,h=m.clientHeight,s=Math.min(w/16,h/9);cv.style.width=s*16+'px';cv.style.height=s*9+'px';const d=Math.min(devicePixelRatio||1,2),cw=Math.min(1920,Math.round(s*16*d*sharp));if(cv.width!==cw){cv.width=cw;cv.height=Math.round(cw*9/16)}scale=cw/W}
+function fit(){const m=$('main'),w=m.clientWidth,h=m.clientHeight,s=Math.min(w/16,h/9);cv.style.width=s*16+'px';cv.style.height=s*9+'px';gadgets(w,h,s*16,s*9);const d=Math.min(devicePixelRatio||1,2),cw=Math.min(1920,Math.round(s*16*d*sharp));if(cv.width!==cw){cv.width=cw;cv.height=Math.round(cw*9/16)}scale=cw/W}
 addEventListener('resize',fit);new ResizeObserver(fit).observe($('main'));
 
 /* ---------- loop ---------- */
 let prev=performance.now(),linkT=0,lines4=0;
-function step(dt){T+=dt;musicTick(dt);filmTick(dt);talkTick(dt);if(trans>0&&!film){trans-=introTick(dt);if(trans<=0)touch()}sim(dt);
+function step(dt){T+=dt;musicTick(dt);filmTick(dt);talkTick(dt);voiceTick(dt);phoneTick(dt);if(trans>0&&!film){trans-=introTick(dt);if(trans<=0)touch()}sim(dt);
  const k=1-Math.exp(-dt*11),n=S.n,e=S.e;
  if(st===1){D.dopen=lerp(D.dopen,n.door,k);D.lock=Math.max(0,D.lock-dt*2);D.lvl=lerp(D.lvl,n.lvl,k*.6);D.heat=lerp(D.heat,n.heat,k*.6);D.pw=lerp(D.pw,e.pw,k*1.4>1?1:k*1.4);let d=n.a-D.a;d-=Math.round(d/TAU)*TAU;D.a+=d*Math.min(1,k*3);
   if(!tripped()&&n.c>1.2&&n.heat>28&&Math.random()<dt*(n.heat>70?34:9)){pops.push({x:940+Math.random()*60,y:330,vx:(Math.random()-.5)*(n.heat>70?1100:420),vy:-500-Math.random()*700,i:Math.random()*99|0});fx('n','pop',.04)}}
@@ -292,14 +291,13 @@ function frame(now){const raw=(now-prev)/1000,dt=Math.min(.1,raw);prev=now;if(ra
 
 /* ---------- buttons ---------- */
 $('n').onclick=()=>start('n');$('e').onclick=()=>start('e');
-$('solo').onclick=()=>{audio();filmPrime();if(room&&role)room.presence({role:null});solo=true;role=null;view='n';$('menu').hidden=true;go(1)};
+$('solo').onclick=()=>{audio();filmPrime();if(room&&role)room.presence({role:null});solo=true;role=null;view='n';if(phEl('empty'))phEl('empty').textContent='You’re playing alone, so nobody will write back.';$('menu').hidden=true;go(1)};
 $('swap').onclick=()=>{up();view=opp(view);sfx('peek');ui()};
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{audio();const t=b.dataset.r;sticker(t,view);out.react={i:tick(),t};touch()});
 $('show').onclick=()=>{if(stats.peeks<1||!mate)return;stats.peeks--;peekOut=6;out.peek={i:tick(),d:0};caption('info','Showing '+NAME[opp(role)]+' your room.');touch();ui()};
-$('note').onclick=()=>{const p=$('pad');p.hidden=!p.hidden;$('note').classList.remove('gold');talkLog.scrollTop=1e6;if(!p.hidden)$('msg').focus()};
 $('f').onsubmit=ev=>{ev.preventDefault();const t=$('msg').value.trim();if(!t)return;note(view,t);out.chat=[...out.chat.slice(-3),{i:tick(),t}];$('msg').value='';touch()};
 $('hint').onclick=()=>{if(!st)return;const h=HINT[st][view];caption('hint',h[Math.min(hints,h.length-1)]);hints++};
-$('mute').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:.5;$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',muted)};
+$('mute').onclick=()=>{muted=!muted;if(master)duck();$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',muted)};
 try{const s=JSON.parse(sessionStorage.cin2||'null');if(s&&(s.code||'')===NET.code&&s.role&&s.st>0&&s.st<6){seq=s.seq||0;role=view=s.role;run=s.run;filmDone=!!s.film||s.st>1||s.run>1;st=s.st;S=fresh(st);$('menu').hidden=true;if(!filmDone){trans=transMax=introLen(1);filmStart()}else okd=introKey()}}catch{}
 if(NET.hosted){$('invite').hidden=false;$('code').textContent=NET.code;const url=NET.link();$('copy').onclick=async()=>{const t=$('copy');try{await navigator.clipboard.writeText(url);t.textContent='Link copied'}catch{t.textContent=url}setTimeout(()=>t.textContent='Copy invite link',2500)};if(navigator.share){$('send').hidden=false;$('send').onclick=()=>navigator.share({title:'The Cinema',text:'Come solve a case with me',url}).catch(()=>{})}
  $('join').onsubmit=ev=>{ev.preventDefault();const c=NET.clean($('jc').value);if(c.length===6){location.hash=c}else $('jc').focus()}}
