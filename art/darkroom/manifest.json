@@ -1,0 +1,170 @@
+{
+ "room": "darkroom",
+ "world": [1920,1080],
+ "bleed": 160,
+ "scale": 1.5,
+ "sprites": [
+  {
+   "name": "room",
+   "file": "room.webp",
+   "x": -160,
+   "y": 0,
+   "w": 2240,
+   "h": 1080,
+   "depth": 0.2,
+   "order": 0
+  },
+  {
+   "name": "print_dark",
+   "file": "print_dark.webp",
+   "x": 338.67,
+   "y": 380.67,
+   "w": 128.67,
+   "h": 178.67,
+   "depth": 0.25,
+   "order": 2,
+   "pivot": [400,400]
+  },
+  {
+   "name": "print_fog",
+   "file": "print_fog.webp",
+   "x": 338.67,
+   "y": 380.67,
+   "w": 128.67,
+   "h": 178.67,
+   "depth": 0.25,
+   "order": 2,
+   "pivot": [400,400]
+  },
+  {
+   "name": "print_cat",
+   "file": "print_cat.webp",
+   "x": 338.67,
+   "y": 380.67,
+   "w": 128.67,
+   "h": 178.67,
+   "depth": 0.25,
+   "order": 2,
+   "pivot": [400,400]
+  },
+  {
+   "name": "tray",
+   "file": "tray.webp",
+   "x": 367.33,
+   "y": 473.33,
+   "w": 465.33,
+   "h": 266,
+   "depth": 0.4,
+   "order": 5,
+   "pivot": [600,600]
+  },
+  {
+   "name": "ripple",
+   "file": "ripple.webp",
+   "x": 420,
+   "y": 524.67,
+   "w": 364.67,
+   "h": 152,
+   "depth": 0.4,
+   "order": 7,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cover",
+   "file": "cover.webp",
+   "x": 376.67,
+   "y": 466.67,
+   "w": 458.67,
+   "h": 286.67,
+   "depth": 0.4,
+   "order": 8,
+   "pivot": [600,600]
+  },
+  {
+   "name": "button_up",
+   "file": "button_up.webp",
+   "x": 276.67,
+   "y": 278.67,
+   "w": 246.67,
+   "h": 250.67,
+   "depth": 0.4,
+   "order": 9,
+   "pivot": [400,400]
+  },
+  {
+   "name": "button_down",
+   "file": "button_down.webp",
+   "x": 188.67,
+   "y": 188.67,
+   "w": 422.67,
+   "h": 422.67,
+   "depth": 0.4,
+   "order": 9,
+   "pivot": [400,400]
+  },
+  {
+   "name": "cat_sit",
+   "file": "cat_sit.webp",
+   "x": 502.67,
+   "y": 382.67,
+   "w": 218.67,
+   "h": 222.67,
+   "depth": 0.4,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_sit_blink",
+   "file": "cat_sit_blink.webp",
+   "x": 502.67,
+   "y": 382.67,
+   "w": 218.67,
+   "h": 222.67,
+   "depth": 0.4,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_sit_look_right",
+   "file": "cat_sit_look_right.webp",
+   "x": 502.67,
+   "y": 382.67,
+   "w": 218.67,
+   "h": 222.67,
+   "depth": 0.4,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_jump",
+   "file": "cat_jump.webp",
+   "x": 392.67,
+   "y": 387.33,
+   "w": 363.33,
+   "h": 182.67,
+   "depth": 0.4,
+   "order": 20,
+   "pivot": [600,600]
+  }
+ ],
+ "anchors": {
+  "line": {
+   "from": [40,146],
+   "mid": [700,185],
+   "to": [1400,146]
+  },
+  "trays": [
+   [345,745],
+   [840,745],
+   [1335,745]
+  ],
+  "rings": {
+   "x": [345,840,1335],
+   "y": 950,
+   "r": 44
+  },
+  "button": [1690,495],
+  "shelf": [1680,272],
+  "catScale": 0.71
+ }
+}

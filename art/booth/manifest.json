@@ -1,0 +1,321 @@
+{
+ "room": "booth",
+ "world": [1920,1080],
+ "bleed": 160,
+ "scale": 1.5,
+ "sprites": [
+  {
+   "name": "wall",
+   "file": "wall.webp",
+   "x": -160,
+   "y": 0,
+   "w": 2240,
+   "h": 1080,
+   "depth": 0.25,
+   "order": 0
+  },
+  {
+   "name": "vent",
+   "file": "vent.webp",
+   "x": 138.67,
+   "y": 118.67,
+   "w": 252.67,
+   "h": 172.67,
+   "depth": 0.25,
+   "order": 1
+  },
+  {
+   "name": "cone",
+   "file": "cone.webp",
+   "x": 78,
+   "y": 103.33,
+   "w": 610,
+   "h": 825.33,
+   "depth": 0.3,
+   "order": 2
+  },
+  {
+   "name": "lamp",
+   "file": "lamp.webp",
+   "x": 283.33,
+   "y": 0,
+   "w": 313.33,
+   "h": 268.67,
+   "depth": 0.3,
+   "order": 3
+  },
+  {
+   "name": "projector",
+   "file": "projector.webp",
+   "x": 778.67,
+   "y": 0,
+   "w": 716.67,
+   "h": 203.33,
+   "depth": 0.42,
+   "order": 4
+  },
+  {
+   "name": "reel",
+   "file": "reel.webp",
+   "x": 311.33,
+   "y": 311.33,
+   "w": 181.33,
+   "h": 183.33,
+   "depth": 0.42,
+   "order": 5,
+   "pivot": [400,400]
+  },
+  {
+   "name": "console",
+   "file": "console.webp",
+   "x": 478.67,
+   "y": 188.67,
+   "w": 1392.67,
+   "h": 766,
+   "depth": 0.42,
+   "order": 6
+  },
+  {
+   "name": "needle",
+   "file": "needle.webp",
+   "x": 352.67,
+   "y": 366.67,
+   "w": 246.67,
+   "h": 66.67,
+   "depth": 0.42,
+   "order": 7,
+   "pivot": [400,400]
+  },
+  {
+   "name": "lever",
+   "file": "lever.webp",
+   "x": 306.67,
+   "y": 358.67,
+   "w": 186.67,
+   "h": 84.67,
+   "depth": 0.42,
+   "order": 8,
+   "pivot": [400,400]
+  },
+  {
+   "name": "fuse_up",
+   "file": "fuse_up.webp",
+   "x": 330.67,
+   "y": 330.67,
+   "w": 138.67,
+   "h": 138.67,
+   "depth": 0.42,
+   "order": 9,
+   "pivot": [400,400]
+  },
+  {
+   "name": "fuse_down",
+   "file": "fuse_down.webp",
+   "x": 370.67,
+   "y": 350.67,
+   "w": 58.67,
+   "h": 98.67,
+   "depth": 0.42,
+   "order": 9,
+   "pivot": [400,400]
+  },
+  {
+   "name": "light_on",
+   "file": "light_on.webp",
+   "x": 356.67,
+   "y": 356.67,
+   "w": 86.67,
+   "h": 86.67,
+   "depth": 0.42,
+   "order": 10,
+   "pivot": [400,400]
+  },
+  {
+   "name": "light_bad",
+   "file": "light_bad.webp",
+   "x": 344,
+   "y": 344,
+   "w": 112,
+   "h": 112,
+   "depth": 0.42,
+   "order": 10,
+   "pivot": [400,400]
+  },
+  {
+   "name": "elis_shadow",
+   "file": "elis_shadow.webp",
+   "x": 197.33,
+   "y": 950.67,
+   "w": 243.33,
+   "h": 33.33,
+   "depth": 0.6,
+   "order": 20
+  },
+  {
+   "name": "elis_legs",
+   "file": "elis_legs.webp",
+   "x": 244,
+   "y": 686,
+   "w": 180,
+   "h": 282,
+   "depth": 0.6,
+   "order": 21
+  },
+  {
+   "name": "elis_body",
+   "file": "elis_body.webp",
+   "x": 192.67,
+   "y": 436.67,
+   "w": 186,
+   "h": 283.33,
+   "depth": 0.6,
+   "order": 22
+  },
+  {
+   "name": "elis_head",
+   "file": "elis_head.webp",
+   "x": 216,
+   "y": 239.33,
+   "w": 151.33,
+   "h": 231.33,
+   "depth": 0.6,
+   "order": 23,
+   "pivot": [300,442.1]
+  },
+  {
+   "name": "elis_head_blink",
+   "file": "elis_head_blink.webp",
+   "x": 216,
+   "y": 239.33,
+   "w": 151.33,
+   "h": 231.33,
+   "depth": 0.6,
+   "order": 23,
+   "pivot": [300,442.1]
+  },
+  {
+   "name": "elis_head_look_down",
+   "file": "elis_head_look_down.webp",
+   "x": 216,
+   "y": 239.33,
+   "w": 151.33,
+   "h": 231.33,
+   "depth": 0.6,
+   "order": 23,
+   "pivot": [300,442.1]
+  },
+  {
+   "name": "elis_head_wow",
+   "file": "elis_head_wow.webp",
+   "x": 216,
+   "y": 239.33,
+   "w": 151.33,
+   "h": 231.33,
+   "depth": 0.6,
+   "order": 23,
+   "pivot": [300,442.1]
+  },
+  {
+   "name": "elis_headphones",
+   "file": "elis_headphones.webp",
+   "x": 244,
+   "y": 431.33,
+   "w": 117.33,
+   "h": 60.67,
+   "depth": 0.6,
+   "order": 24
+  },
+  {
+   "name": "elis_arm",
+   "file": "elis_arm.webp",
+   "x": 344,
+   "y": 464.67,
+   "w": 144.67,
+   "h": 194,
+   "depth": 0.6,
+   "order": 25,
+   "pivot": [361.7,491.2]
+  },
+  {
+   "name": "props",
+   "file": "props.webp",
+   "x": 1214.67,
+   "y": 839.33,
+   "w": 686.67,
+   "h": 240.67,
+   "depth": 0.85,
+   "order": 30
+  },
+  {
+   "name": "pop0",
+   "file": "pop0.webp",
+   "x": 378.67,
+   "y": 380,
+   "w": 42,
+   "h": 42,
+   "depth": 0.6,
+   "order": 30,
+   "pivot": [400,400]
+  },
+  {
+   "name": "pop1",
+   "file": "pop1.webp",
+   "x": 378,
+   "y": 380,
+   "w": 42.67,
+   "h": 42,
+   "depth": 0.6,
+   "order": 30,
+   "pivot": [400,400]
+  },
+  {
+   "name": "pop2",
+   "file": "pop2.webp",
+   "x": 381.33,
+   "y": 382,
+   "w": 37.33,
+   "h": 38.67,
+   "depth": 0.6,
+   "order": 30,
+   "pivot": [400,400]
+  },
+  {
+   "name": "pop3",
+   "file": "pop3.webp",
+   "x": 379.33,
+   "y": 380.67,
+   "w": 41.33,
+   "h": 41.33,
+   "depth": 0.6,
+   "order": 30,
+   "pivot": [400,400]
+  }
+ ],
+ "anchors": {
+  "lever": {
+   "x": 640,
+   "off": 840,
+   "max": 330
+  },
+  "dial": {
+   "centre": [1110,520],
+   "from": 0.8,
+   "sweep": 1.4
+  },
+  "fuses": {
+   "x": [1480,1600,1720],
+   "up": 455,
+   "down": 548,
+   "light": 650
+  },
+  "reels": [
+   [862,96],
+   [1086,96]
+  ],
+  "lens": [1492,116],
+  "port": [1806,128],
+  "vent": [265,205],
+  "lamp": [440,112],
+  "elisFeet": [300,965]
+ }
+}

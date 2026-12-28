@@ -1,0 +1,138 @@
+{
+ "room": "stage",
+ "world": [1920,1080],
+ "bleed": 160,
+ "scale": 1.5,
+ "sprites": [
+  {
+   "name": "house",
+   "file": "house.webp",
+   "x": -160,
+   "y": 0,
+   "w": 2240,
+   "h": 641.33,
+   "depth": 0,
+   "order": 0
+  },
+  {
+   "name": "cat_sit",
+   "file": "cat_sit.webp",
+   "x": 502.67,
+   "y": 382.67,
+   "w": 218.67,
+   "h": 222.67,
+   "depth": 0,
+   "order": 1,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_sit_blink",
+   "file": "cat_sit_blink.webp",
+   "x": 502.67,
+   "y": 382.67,
+   "w": 218.67,
+   "h": 222.67,
+   "depth": 0,
+   "order": 1,
+   "pivot": [600,600]
+  },
+  {
+   "name": "seats_front",
+   "file": "seats_front.webp",
+   "x": -160,
+   "y": 518.67,
+   "w": 2240,
+   "h": 134.67,
+   "depth": 0,
+   "order": 2
+  },
+  {
+   "name": "floor",
+   "file": "floor.webp",
+   "x": -160,
+   "y": 568.67,
+   "w": 2240,
+   "h": 511.33,
+   "depth": 0.2,
+   "order": 3
+  },
+  {
+   "name": "stand",
+   "file": "stand.webp",
+   "x": 353.33,
+   "y": 419.33,
+   "w": 93.33,
+   "h": 129.33,
+   "depth": 0.2,
+   "order": 4,
+   "pivot": [400,400]
+  },
+  {
+   "name": "prop0_vase",
+   "file": "prop0_vase.webp",
+   "x": 270,
+   "y": 272.67,
+   "w": 260,
+   "h": 254.67,
+   "depth": 0.2,
+   "order": 5,
+   "pivot": [400,400]
+  },
+  {
+   "name": "prop1_globe",
+   "file": "prop1_globe.webp",
+   "x": 311.33,
+   "y": 311.33,
+   "w": 177.33,
+   "h": 177.33,
+   "depth": 0.2,
+   "order": 5,
+   "pivot": [400,400]
+  },
+  {
+   "name": "prop2_crown",
+   "file": "prop2_crown.webp",
+   "x": 318.67,
+   "y": 347.33,
+   "w": 162.67,
+   "h": 93.33,
+   "depth": 0.2,
+   "order": 5,
+   "pivot": [400,400]
+  },
+  {
+   "name": "prop3_cane",
+   "file": "prop3_cane.webp",
+   "x": 305.33,
+   "y": 310,
+   "w": 168.67,
+   "h": 220.67,
+   "depth": 0.2,
+   "order": 5,
+   "pivot": [400,400]
+  },
+  {
+   "name": "curtains",
+   "file": "curtains.webp",
+   "x": -160,
+   "y": 0,
+   "w": 2240,
+   "h": 1080,
+   "depth": 0.6,
+   "order": 9
+  }
+ ],
+ "anchors": {
+  "rows": [690,810,960],
+  "propUnit": 1.5,
+  "cat": [430,520],
+  "catScale": 0.62,
+  "boothWindow": [960,158],
+  "outlines": [
+   "M-34-84H34C36-58 50-42 64-14C82 18 90 46 83 67Q78 84 62 84H-62Q-78 84-83 67C-90 46-82 18-64-14C-50-42-36-58-34-84Z",
+   null,
+   "M-50 26C-54 6-54-14-52-34C-37-24-24-8-14 4Q0 0 14 4C24-8 37-24 52-34C54-14 54 6 50 26Q0 15-50 26Z",
+   "M-52 74C-22 79 16 78 32 46C48 12 34-64-14-46"
+  ]
+ }
+}

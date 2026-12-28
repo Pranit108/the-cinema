@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Cinema (rough)</title>
+<meta name="claude:search" content="A rough two-player online co-op puzzle room set in an old cinema. One player is Nora in the lobby, the other is Elis in the projection booth, each with their own screen. They flood a lobby with popcorn, build a shadow with a projector and develop a photo while a cat interferes. Illustrated 2D in velvet red, gold and teal, in the spirit of Agent A and It Takes Two.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#1d0714;color:#ffe9c9;font:500 16px/1.4 Figtree,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden;height:100dvh;user-select:none;-webkit-user-select:none}
+header{display:flex;gap:12px;align-items:center;padding:8px 14px;background:#3a0b20}
+#goal{flex:1}#link{font-size:14px;white-space:nowrap;color:#7fd6cf}#link.off{color:#ffb35c}
+main{flex:1;min-height:0;position:relative;display:grid;place-items:center}
+canvas{touch-action:none;display:block}
+footer{display:flex;flex-wrap:wrap;gap:8px;padding:8px 14px;background:#3a0b20;justify-content:center}
+button{font:700 15px Figtree,system-ui,sans-serif;min-height:44px;padding:0 14px;border:0;border-radius:8px;background:#6d1433;color:#ffe9c9;cursor:pointer}
+button:hover:not(:disabled){background:#8f1b45}button:disabled{opacity:.45;cursor:default}
+button.gold{background:#f2b33d;color:#2a0b1c}button.gold:hover:not(:disabled){background:#ffc85c}
+:focus-visible{outline:3px solid #7fd6cf;outline-offset:2px}
+.play{display:none}body.on .play{display:flex}
+#menu{position:absolute;inset:0;display:grid;place-items:center;overflow:auto;padding:16px;background:radial-gradient(#1d0714e6 35%,#1d071433);text-align:center}
+#menu[hidden],#pad[hidden]{display:none}
+#menu>div{max-width:620px}h1{font:400 clamp(34px,7vw,52px)/1.05 Limelight,serif;margin:0 0 10px;color:#f2b33d}
+.roles{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:18px 0}
+.roles button{flex:1 1 230px;padding:14px;line-height:1.35}.roles small{display:block;font-weight:500;font-size:14px}
+#invite p{margin:6px 0}#code{font:400 26px Limelight,serif;color:#f2b33d;letter-spacing:.12em}.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}#jc{font:16px Figtree,sans-serif;width:150px;min-height:44px;border:0;border-radius:8px;padding:0 12px;background:#fffaf0;color:#33201a;text-transform:uppercase}#jc::placeholder{text-transform:none}[hidden]{display:none!important}
+#n{background:#d99a21;color:#2a0b1c}#e{background:#15757a}
+#pad{position:absolute;right:10px;bottom:10px;width:min(320px,94%);background:#f7e6b8;color:#33201a;border-radius:6px;padding:10px;box-shadow:0 8px 24px #0009}
+#log{height:min(150px,30vh);overflow-y:auto;overflow-wrap:anywhere;margin-bottom:8px;user-select:text;-webkit-user-select:text}
+#log b{color:#8f1230}
+#pad form{display:flex;gap:6px}#msg{flex:1;font:16px Figtree,sans-serif;min-height:44px;border:1px solid #a8895c;border-radius:6px;padding:0 8px;background:#fffaf0;color:#33201a}
+#credits{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:max-content;max-width:96%;font-size:13px;text-align:center;background:#160510d9;border-radius:8px;padding:2px 12px;z-index:1}#credits summary{cursor:pointer;min-height:32px;line-height:32px}#credits p{margin:0 0 4px}#credits a{color:#7fd6cf}
+@media(max-height:480px){header,footer{padding:3px 8px}header{font-size:14px}footer{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}footer button{flex:none;font-size:14px;min-height:40px}}
+</style></head><body>
+<header class="play"><span id="goal"></span><span id="link" role="status"></span></header>
+<main id="main"><canvas id="c" aria-label="Game scene"></canvas>
+<div id="menu"><div><h1 id="mh">The Cinema</h1><p id="mt">Two detectives, two screens. Talk to each other: neither of you can see the other one's room.</p>
+<div class="roles" id="roles"><button id="n">Play Nora<small>In the lobby. Good with her hands, bad with cats.</small></button><button id="e">Play Elis<small>Upstairs in the booth. Good with machines, mostly.</small></button></div>
+<div id="invite" hidden><p>Your room code is <b id="code"></b></p><p class="row"><button class="gold" id="copy">Copy invite link</button><button class="gold" id="send" hidden>Share link</button></p><form id="join" class="row"><input id="jc" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Your partner's room code" placeholder="Got a code?"><button>Join</button></form></div>
+<p id="net" role="status">Connecting…</p><button id="solo">Try it alone</button></div></div>
+<div id="pad" hidden><div id="log" aria-live="polite"></div><form id="f"><input id="msg" maxlength="140" autocomplete="off" aria-label="Note to your partner" placeholder="Write a note"><button class="gold">Send</button></form></div>
+<details id="credits"><summary>Music credits</summary>
+<p>Music: Signs To Nowhere and Codename Dougwood by Shane Ivers, <a href="https://www.silvermansound.com">silvermansound.com</a> (CC BY 4.0, edited)</p>
+<p>Music: Undercover Operation by Sascha Ende, <a href="https://ende.app/en/song/13381-undercover-operation">ende.app</a> (CC BY 4.0, edited)</p>
+<p><a href="https://creativecommons.org/licenses/by/4.0/">Licence: CC BY 4.0</a></p></details>
+</main>
+<footer class="play"><button class="gold" id="swap" hidden>Switch room</button><button data-r="Look here!">Look here!</button><button data-r="Wait!">Wait!</button><button data-r="I'm stuck">I'm stuck</button><button data-r="♥" aria-label="Send a heart">♥</button><button class="gold" id="show">Show me (3)</button><button id="note">Notepad</button><button id="hint">Hint</button><button id="mute" aria-pressed="false">Sound on</button></footer>
+<script src="vendor/mqtt.min.js"></script><script src="net.js"></script><script src="art.js"></script><script src="booth.js"></script><script src="lobby.js"></script><script src="music.js"></script><script src="game.js"></script>
+</body></html>

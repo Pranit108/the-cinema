@@ -1,0 +1,276 @@
+{
+ "room": "corridor",
+ "world": [1920,1080],
+ "bleed": 160,
+ "scale": 1.5,
+ "sprites": [
+  {
+   "name": "outside",
+   "file": "outside.webp",
+   "x": 678.67,
+   "y": 213.33,
+   "w": 382.67,
+   "h": 368,
+   "depth": 0.2,
+   "order": 0
+  },
+  {
+   "name": "tram",
+   "file": "tram.webp",
+   "x": -71.33,
+   "y": 226.67,
+   "w": 585.33,
+   "h": 261.33,
+   "depth": 0.2,
+   "order": 1,
+   "pivot": [400,400]
+  },
+  {
+   "name": "blind",
+   "file": "blind.webp",
+   "x": 716.67,
+   "y": 223.33,
+   "w": 306.67,
+   "h": 354,
+   "depth": 0.3,
+   "order": 2
+  },
+  {
+   "name": "wall",
+   "file": "wall.webp",
+   "x": -160,
+   "y": 0,
+   "w": 2240,
+   "h": 1080,
+   "depth": 0.3,
+   "order": 3
+  },
+  {
+   "name": "glass",
+   "file": "glass.webp",
+   "x": 718.67,
+   "y": 223.33,
+   "w": 302.67,
+   "h": 348,
+   "depth": 0.3,
+   "order": 4
+  },
+  {
+   "name": "blind_pull",
+   "file": "blind_pull.webp",
+   "x": 384,
+   "y": 336.67,
+   "w": 32,
+   "h": 83.33,
+   "depth": 0.3,
+   "order": 5,
+   "pivot": [400,400]
+  },
+  {
+   "name": "sign_off",
+   "file": "sign_off.webp",
+   "x": 741.33,
+   "y": 128.67,
+   "w": 257.33,
+   "h": 54.67,
+   "depth": 0.3,
+   "order": 6
+  },
+  {
+   "name": "sign_soon",
+   "file": "sign_soon.webp",
+   "x": 741.33,
+   "y": 128.67,
+   "w": 257.33,
+   "h": 54.67,
+   "depth": 0.3,
+   "order": 6
+  },
+  {
+   "name": "sign_now",
+   "file": "sign_now.webp",
+   "x": 741.33,
+   "y": 128.67,
+   "w": 257.33,
+   "h": 54.67,
+   "depth": 0.3,
+   "order": 6
+  },
+  {
+   "name": "door",
+   "file": "door.webp",
+   "x": 1468.67,
+   "y": 343.33,
+   "w": 272.67,
+   "h": 618,
+   "depth": 0.3,
+   "order": 7,
+   "pivot": [1470,345]
+  },
+  {
+   "name": "lamp_red",
+   "file": "lamp_red.webp",
+   "x": 243.33,
+   "y": 243.33,
+   "w": 313.33,
+   "h": 313.33,
+   "depth": 0.3,
+   "order": 8,
+   "pivot": [400,400]
+  },
+  {
+   "name": "crate",
+   "file": "crate.webp",
+   "x": 36.67,
+   "y": 506.67,
+   "w": 382.67,
+   "h": 454.67,
+   "depth": 0.4,
+   "order": 9
+  },
+  {
+   "name": "cat_sit",
+   "file": "cat_sit.webp",
+   "x": 502.67,
+   "y": 382.67,
+   "w": 218.67,
+   "h": 222.67,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_sit_blink",
+   "file": "cat_sit_blink.webp",
+   "x": 502.67,
+   "y": 382.67,
+   "w": 218.67,
+   "h": 222.67,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_sit_look_right",
+   "file": "cat_sit_look_right.webp",
+   "x": 502.67,
+   "y": 382.67,
+   "w": 218.67,
+   "h": 222.67,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_walk0",
+   "file": "cat_walk0.webp",
+   "x": 452.67,
+   "y": 399.33,
+   "w": 293.33,
+   "h": 202,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_walk1",
+   "file": "cat_walk1.webp",
+   "x": 452.67,
+   "y": 392.67,
+   "w": 292.67,
+   "h": 210.67,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_walk2",
+   "file": "cat_walk2.webp",
+   "x": 452.67,
+   "y": 399.33,
+   "w": 293.33,
+   "h": 202,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_walk3",
+   "file": "cat_walk3.webp",
+   "x": 452.67,
+   "y": 394.67,
+   "w": 294.67,
+   "h": 208.67,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_eat0",
+   "file": "cat_eat0.webp",
+   "x": 442.67,
+   "y": 430,
+   "w": 312,
+   "h": 176.67,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_eat1",
+   "file": "cat_eat1.webp",
+   "x": 442.67,
+   "y": 430,
+   "w": 312,
+   "h": 182,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_push0",
+   "file": "cat_push0.webp",
+   "x": 460,
+   "y": 315.33,
+   "w": 239.33,
+   "h": 288.67,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_push1",
+   "file": "cat_push1.webp",
+   "x": 460,
+   "y": 312,
+   "w": 239.33,
+   "h": 292,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  },
+  {
+   "name": "cat_jump",
+   "file": "cat_jump.webp",
+   "x": 392.67,
+   "y": 387.33,
+   "w": 363.33,
+   "h": 182.67,
+   "depth": 0.5,
+   "order": 20,
+   "pivot": [600,600]
+  }
+ ],
+ "anchors": {
+  "window": [720,225,300,345],
+  "door": [1470,345,270,615],
+  "lamp": [1605,276],
+  "pull": [870,570],
+  "sign": [743,130,254,52],
+  "crate": [60,640,330,300],
+  "vent": [226,574],
+  "tramRailY": 545,
+  "catScale": 0.875,
+  "tramScale": 0.9
+ }
+}

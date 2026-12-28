@@ -1,0 +1,438 @@
+{
+ "version": 1,
+ "credits": [
+  "Music: Signs To Nowhere by Shane Ivers - https://www.silvermansound.com (CC BY 4.0, edited)",
+  "Music: Codename Dougwood by Shane Ivers - https://www.silvermansound.com (CC BY 4.0, edited)",
+  "Music: Undercover Operation by Sascha Ende - https://ende.app/en/song/13381-undercover-operation (CC BY 4.0, edited)"
+ ],
+ "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+ "howTo": [
+  "Start all layers of a scene at the same time and loop each from loopStart to loopEnd. The files have extra audio at both ends to keep the seam clean.",
+  "Layer volume = gain * sin(p * pi/2). p rises from 0 to 1 as tension moves through fadeIn [from, to]. If fadeOut is present, multiply p by a value falling from 1 to 0 through it. fadeIn [0,0] means always on.",
+  "Smooth tension changes over about 0.5 s. Put a DynamicsCompressor on the master, since music and effects add up."
+ ],
+ "scenes": {
+  "lobby_waiting": {
+   "track": "Signs To Nowhere",
+   "bpm": 90,
+   "bars": 40,
+   "loopStart": 0.1,
+   "loopEnd": 106.766667,
+   "loopLength": 106.666667,
+   "layers": [
+    {
+     "layer": "base",
+     "file": "lobby_waiting_base.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "popcorn": {
+   "track": "Codename Dougwood",
+   "bpm": 140,
+   "bars": 32,
+   "loopStart": 0.1,
+   "loopEnd": 54.957143,
+   "loopLength": 54.857143,
+   "layers": [
+    {
+     "layer": "muffled",
+     "file": "popcorn_muffled.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0,
+      0
+     ],
+     "fadeOut": [
+      0.12,
+      0.3
+     ]
+    },
+    {
+     "layer": "base",
+     "file": "popcorn_base.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.12,
+      0.3
+     ]
+    },
+    {
+     "layer": "heat",
+     "file": "popcorn_heat.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.35,
+      0.65
+     ]
+    },
+    {
+     "layer": "panic",
+     "file": "popcorn_panic.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.7,
+      0.95
+     ]
+    }
+   ]
+  },
+  "projector": {
+   "track": "Codename Dougwood",
+   "bpm": 140,
+   "bars": 16,
+   "loopStart": 0.1,
+   "loopEnd": 27.528571,
+   "loopLength": 27.428571,
+   "layers": [
+    {
+     "layer": "base",
+     "file": "projector_base.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0,
+      0
+     ]
+    },
+    {
+     "layer": "shadow1",
+     "file": "projector_shadow1.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.1,
+      0.25
+     ]
+    },
+    {
+     "layer": "shadow2",
+     "file": "projector_shadow2.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.35,
+      0.5
+     ]
+    },
+    {
+     "layer": "shadow3",
+     "file": "projector_shadow3.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.6,
+      0.75
+     ]
+    },
+    {
+     "layer": "shadow4",
+     "file": "projector_shadow4.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.85,
+      1
+     ]
+    }
+   ]
+  },
+  "darkroom": {
+   "track": "Undercover Operation",
+   "bpm": 68.3333,
+   "bars": 8,
+   "loopStart": 0.1,
+   "loopEnd": 28.197551,
+   "loopLength": 28.097551,
+   "layers": [
+    {
+     "layer": "muffled",
+     "file": "darkroom_muffled.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0,
+      0
+     ],
+     "fadeOut": [
+      0.2,
+      0.4
+     ]
+    },
+    {
+     "layer": "clock",
+     "file": "darkroom_clock.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0,
+      0.15
+     ]
+    },
+    {
+     "layer": "action",
+     "file": "darkroom_action.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.2,
+      0.4
+     ],
+     "fadeOut": [
+      0.65,
+      0.85
+     ]
+    },
+    {
+     "layer": "heartbeat",
+     "file": "darkroom_heartbeat.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.4,
+      0.6
+     ]
+    },
+    {
+     "layer": "climax",
+     "file": "darkroom_climax.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.65,
+      0.85
+     ]
+    }
+   ]
+  },
+  "projector_signs": {
+   "alternativeFor": "projector",
+   "track": "Signs To Nowhere",
+   "bpm": 90,
+   "bars": 16,
+   "loopStart": 0.1,
+   "loopEnd": 42.766667,
+   "loopLength": 42.666667,
+   "layers": [
+    {
+     "layer": "base",
+     "file": "projector_signs_base.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0,
+      0
+     ]
+    },
+    {
+     "layer": "shadow1",
+     "file": "projector_signs_shadow1.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.1,
+      0.25
+     ]
+    },
+    {
+     "layer": "shadow2",
+     "file": "projector_signs_shadow2.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.35,
+      0.5
+     ]
+    },
+    {
+     "layer": "shadow3",
+     "file": "projector_signs_shadow3.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.6,
+      0.75
+     ]
+    },
+    {
+     "layer": "shadow4",
+     "file": "projector_signs_shadow4.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.85,
+      1.0
+     ]
+    }
+   ]
+  },
+  "darkroom_signs": {
+   "alternativeFor": "darkroom",
+   "track": "Signs To Nowhere",
+   "bpm": 90,
+   "bars": 16,
+   "loopStart": 0.1,
+   "loopEnd": 42.766667,
+   "loopLength": 42.666667,
+   "layers": [
+    {
+     "layer": "base",
+     "file": "darkroom_signs_base.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0,
+      0
+     ]
+    },
+    {
+     "layer": "heartbeat",
+     "file": "darkroom_signs_heartbeat.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.1,
+      0.4
+     ]
+    },
+    {
+     "layer": "strings",
+     "file": "darkroom_signs_strings.mp3",
+     "gain": 1,
+     "fadeIn": [
+      0.4,
+      0.9
+     ]
+    },
+    {
+     "layer": "picture",
+     "file": "darkroom_signs_picture.mp3",
+     "gain": 1,
+     "fadeIn": null,
+     "drivenBy": "photo progress, 0 to 1, instead of tension"
+    }
+   ]
+  }
+ },
+ "transitions": {
+  "to_busy": {
+   "file": "to_busy.mp3",
+   "dropAt": 1.714,
+   "use": "Start it, fade the old scene over 0.6 s ending at dropAt, start the new scene exactly at dropAt. For entering popcorn or projector."
+  },
+  "to_calm": {
+   "file": "to_calm.mp3",
+   "dropAt": 0,
+   "use": "Play while the old scene fades over 0.4 s, start the exploring music about 2 s later."
+  }
+ },
+ "photo": {
+  "steps": [
+   "Cut the darkroom music in 0.05 s when the photo develops. Do not fade it.",
+   "Keep full silence for at least 3 s, until the players zoom to the missing button.",
+   "Play sfx reveal. Its hit lands at 1.54 s, after a tick and a tock, so show the button at that moment."
+  ]
+ },
+ "end": {
+  "file": "end.mp3",
+  "loop": false
+ },
+ "sfx": {
+  "blind_shut": [
+   "sfx_blind_shut.mp3"
+  ],
+  "blind_snap": [
+   "sfx_blind_snap.mp3"
+  ],
+  "cat_meow": [
+   "sfx_cat_meow.mp3"
+  ],
+  "cat_push": [
+   "sfx_cat_push.mp3"
+  ],
+  "cat_step": [
+   "sfx_cat_step_1.mp3",
+   "sfx_cat_step_2.mp3"
+  ],
+  "click": [
+   "sfx_click.mp3"
+  ],
+  "crank_tick": [
+   "sfx_crank_tick_1.mp3",
+   "sfx_crank_tick_2.mp3",
+   "sfx_crank_tick_3.mp3"
+  ],
+  "curtain": [
+   "sfx_curtain.mp3"
+  ],
+  "door_shut": [
+   "sfx_door_shut.mp3"
+  ],
+  "float": [
+   "sfx_float.mp3"
+  ],
+  "fuse_blow": [
+   "sfx_fuse_blow.mp3"
+  ],
+  "fuse_up": [
+   "sfx_fuse_up.mp3"
+  ],
+  "hidden_door": [
+   "sfx_hidden_door.mp3"
+  ],
+  "key": [
+   "sfx_key.mp3"
+  ],
+  "lever": [
+   "sfx_lever.mp3"
+  ],
+  "lid": [
+   "sfx_lid.mp3"
+  ],
+  "match": [
+   "sfx_match.mp3"
+  ],
+  "note": [
+   "sfx_note.mp3"
+  ],
+  "peek": [
+   "sfx_peek.mp3"
+  ],
+  "photo_ready": [
+   "sfx_photo_ready.mp3"
+  ],
+  "photo_ruined": [
+   "sfx_photo_ruined.mp3"
+  ],
+  "pop": [
+   "sfx_pop_1.mp3",
+   "sfx_pop_2.mp3",
+   "sfx_pop_3.mp3",
+   "sfx_pop_4.mp3"
+  ],
+  "pop_burst": [
+   "sfx_pop_burst.mp3"
+  ],
+  "prop_row": [
+   "sfx_prop_row.mp3"
+  ],
+  "prop_slide": [
+   "sfx_prop_slide.mp3"
+  ],
+  "react": [
+   "sfx_react.mp3"
+  ],
+  "reveal": [
+   "sfx_reveal.mp3"
+  ],
+  "splutter": [
+   "sfx_splutter.mp3"
+  ],
+  "toss": [
+   "sfx_toss.mp3"
+  ],
+  "tram_bell": [
+   "sfx_tram_bell.mp3"
+  ],
+  "tram_pass": [
+   "sfx_tram_pass.mp3"
+  ],
+  "tray_move": [
+   "sfx_tray_move.mp3"
+  ],
+  "tray_slosh": [
+   "sfx_tray_slosh.mp3"
+  ],
+  "unmatch": [
+   "sfx_unmatch.mp3"
+  ]
+ },
+ "sfx_note": "Where a name has several files, pick one at random and avoid repeating the last."
+}
