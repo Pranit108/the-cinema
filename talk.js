@@ -17,10 +17,10 @@ function talkTick(dt){if(trans>0||film)return;mouth(dt);
  if(spk){spk.a+=dt;const next=queue.length&&(spk.a>readMin(spk.t)||spk.cut&&spk.a>1);if(!next&&spk.a<readFull(spk.t))return;if(!next){spk=null;talkBox.classList.add('gone');return}}
  if(!queue.length)return;const had=!!spk;spk=queue.shift();const old=talkBox.lastElementChild;if(!had)talkBox.replaceChildren();else if(old){old.className='was';while(talkBox.children.length>1)talkBox.firstChild.remove()}
  talkBox.classList.remove('gone');const p=document.createElement('p');p.append(lineEl('span',spk.w,spk.t,spk.key==='note'));p.className='now';p.dataset.w=spk.w;if(spk.w==='n'||spk.w==='e')p.prepend(face(spk.w));talkBox.append(p)}
-// Face pictures, flipped so Nora on the left and Axel on the right look towards each other.
-const FACES={};for(const w of['nora','axel'])for(const n of['calm','talk1','talk2'])(FACES[w[0]+n]=new Image()).src=`art/faces/${w}_${n}.webp`;
+// Axel has face pictures, flipped so he looks towards Nora. Nora's face is a close-up of her figure.
+const FACES={};for(const w of['axel'])for(const n of['calm','talk1','talk2'])(FACES[w[0]+n]=new Image()).src=`art/faces/${w}_${n}.webp`;
 function drawFace(c,w,talking){const g=c.getContext('2d');g.fillStyle=w==='n'?'#5a1a1c':'#1c4a9c';g.fillRect(0,0,128,128);const f=FACES[(w==='n'?'n':'a')+(talking?['talk1','calm','talk2','calm'][Math.floor(T*7)%4]:'calm')];
- if(f.complete&&f.naturalWidth){g.save();g.translate(128,0);g.scale(-1,1);g.drawImage(f,0,0,128,128);g.restore()}else(w==='n'?nora:elis)(g,64,64+(w==='n'?230:234)*1.5,1.5,T,'ok')}
+ if(f?.complete&&f.naturalWidth){g.save();g.translate(128,0);g.scale(-1,1);g.drawImage(f,0,0,128,128);g.restore()}else(w==='n'?nora:elis)(g,64,64+(w==='n'?230:234)*1.5,1.5,T,'ok')}
 function face(w){const c=document.createElement('canvas');c.width=c.height=128;c.setAttribute('aria-hidden','true');drawFace(c,w,true);return c}
 let mouthT=0;function mouth(dt){if(!spk||(mouthT-=dt)>0)return;mouthT=.1;const c=talkBox.querySelector('.now canvas');if(c)drawFace(c,spk.w,spk.a<Math.min(3.2,words(spk.t)*.3))}
 
