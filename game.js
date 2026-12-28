@@ -21,7 +21,7 @@ const heard={say:0,chat:0,react:0,peek:0};let out={say:null,chat:[],react:null,p
 const peerOk=p=>!p.sameTab&&p.presence&&p.presence.g==='cin2'&&p.presence.role;
 const linked=()=>solo||!!mate;
 function pub(force){if(!room||solo||!role)return;const now=performance.now();if(!force&&(!dirty||now-lastPub<55))return;lastPub=now;dirty=false;
- room.presence({g:'cin2',role,run,st,s:S[role],k:stats,cur:peekOut>0?[R(ptr.x,0),R(ptr.y,0)]:null,...out}).catch(()=>{})}
+ room.presence({g:'cin2',role,run,st,s:S[role],k:stats,f:filmPub(),cur:peekOut>0?[R(ptr.x,0),R(ptr.y,0)]:null,...out}).catch(()=>{})}
 function onPeers(peers){
  if(solo)return;const others=peers.filter(peerOk);lobby(others);if(!role){mate=null;return}
  const me=peers.find(p=>p.sameTab);let m=others.find(p=>p.presence.role!==role);
@@ -43,7 +43,7 @@ function lobby(others){for(const r of['n','e'])$(r).disabled=others.some(p=>p.pr
 async function connect(){try{const r=NET.hosted?await NET.open():await Promise.race([window.claude?.use?window.claude.use('room'):null,new Promise(q=>setTimeout(()=>q(null),65000))]);if(!r)throw 0;room=r;
   r.onPeers(c=>onPeers(c.peers),()=>{room=null;mate=null;netFail=true;offline()});lobby([]);if(role)pub(true)}catch{netFail=true;offline()}}
 const offline=()=>{$('net').textContent=''+(NET.hosted?'Couldn’t reach the network that links two players. Refresh to try again, or try it alone.':'Two-player link isn’t available in this view. You can still try it alone.');if(!solo)$('n').disabled=$('e').disabled=true};
-const save=()=>{try{sessionStorage.cin2=JSON.stringify({role,run,st,seq,code:NET.code})}catch{}};
+const save=()=>{try{sessionStorage.cin2=JSON.stringify({role,run,st,seq,code:NET.code,film:filmDone})}catch{}};
 const tick=()=>(seq=Math.max(seq+1,Math.floor(Date.now()/100)-17e9));
 const touch=()=>{dirty=true};
 
@@ -86,12 +86,12 @@ const HINT=[null,
  {n:['You’re facing the seats, so your left is Elis’s right.','Dragging a prop towards you makes its shadow smaller.','The vase is a body. The crown could be ears.'],e:['Too big? Ask Nora to pull it towards herself, away from the light.','Try the light a little up and to the right of the middle.','Body: vase. Head: globe. Ears: crown. Tail: walking stick.']},
  {n:['Tap the floor to toss popcorn. The cat always follows food.','Shut the blind when you hear the tram bell. It won’t stay shut.','Cat not in sight? It’s in the vent. Toss popcorn next to the crate.'],e:['Drag side to side on a tray to rock it.','Move the film on when the ring turns gold.','Light coming in? Hold the lid until it’s dark again.']},
  {n:['Press and hold on the photo, both of you.'],e:['Press and hold on the photo, both of you.']},{n:[''],e:['']}];
-function go(s,quiet){st=s;S=fresh(s);stageT=0;hints=0;D=disp();drag=null;said={};if(s===1)Object.assign(stats,{trips:0,cat:0,sheets:0,peeks:3,time:0});
- trans=s<4?transMax:s===4?2.5:0;transMax=s===4?2.5:4.5;if(s<4)sfx(s===3?'hidden_door':'curtain');peekIn=0;ui();save();touch();pub(true)}
+function go(s,quiet){const was=st;st=s;S=fresh(s);stageT=0;hints=0;D=disp();drag=null;said={};if(s===1)Object.assign(stats,{trips:0,cat:0,sheets:0,peeks:3,time:0});
+ trans=s<4?transMax:s===4?2.5:0;transMax=s===4?2.5:4.5;if(s>1)filmEnd(true);else if(filmWanted(was))filmStart();if(s<4&&!film)sfx(s===3?'hidden_door':'curtain');peekIn=0;ui();save();touch();pub(true)}
 const win=s=>{if(st===s)go(s+1)};
 function ui(){document.body.classList.toggle('on',!!role||solo);$('credits').hidden=!(st===5||!$('menu').hidden);$('credits').open=st===5&&innerHeight>560;$('goal').textContent=st?GOAL[st][view]:'';$('swap').hidden=!solo;$('swap').textContent='Go to '+NAME[opp(view)];$('show').hidden=solo;$('show').textContent=`Show me (${stats.peeks})`;$('show').disabled=stats.peeks<1||st<1||st>3;fit()}
 function menu(msg){$('menu').hidden=false;if(msg)$('mt').textContent=msg;ui()}
-function start(r){audio();role=view=r;$('menu').hidden=true;st=0;dirty=true;save();pub(true);if(room)onPeers(room.peers());if(!st&&mate)go(1);ui()}
+function start(r){audio();filmPrime();role=view=r;$('menu').hidden=true;st=0;dirty=true;save();pub(true);if(room)onPeers(room.peers());if(!st&&mate)go(1);ui()}
 
 /* ---------- simulation ---------- */
 const disp=()=>({lvl:0,heat:0,lx:FRESH[2].e.lx,ly:FRESH[2].e.ly,px:[...FRESH[2].n.px],row:[...FRESH[2].n.row],pw:0,a:0,cx:640,door:0,blind:0,tilt:0,light:0,dopen:1,lock:0,shake:0,tray:0,z:1});
@@ -279,7 +279,7 @@ addEventListener('resize',fit);new ResizeObserver(fit).observe($('main'));
 
 /* ---------- loop ---------- */
 let prev=performance.now(),linkT=0,lines4=0;
-function step(dt){T+=dt;musicTick(dt);if(trans>0){trans-=dt;if(trans<=0)touch()}sim(dt);
+function step(dt){T+=dt;musicTick(dt);filmTick(dt);if(trans>0&&!film){trans-=dt;if(trans<=0)touch()}sim(dt);
  const k=1-Math.exp(-dt*11),n=S.n,e=S.e;
  if(st===1){D.dopen=lerp(D.dopen,n.door,k);D.lock=Math.max(0,D.lock-dt*2);D.lvl=lerp(D.lvl,n.lvl,k*.6);D.heat=lerp(D.heat,n.heat,k*.6);D.pw=lerp(D.pw,e.pw,k*1.4>1?1:k*1.4);let d=n.a-D.a;d-=Math.round(d/TAU)*TAU;D.a+=d*Math.min(1,k*3);
   if(!tripped()&&n.c>1.2&&n.heat>28&&Math.random()<dt*(n.heat>70?34:9)){pops.push({x:940+Math.random()*60,y:330,vx:(Math.random()-.5)*(n.heat>70?1100:420),vy:-500-Math.random()*700,i:Math.random()*99|0});fx('n','pop',.04)}}
@@ -295,7 +295,7 @@ function frame(now){const raw=(now-prev)/1000,dt=Math.min(.1,raw);prev=now;if(ra
 
 /* ---------- buttons ---------- */
 $('n').onclick=()=>start('n');$('e').onclick=()=>start('e');
-$('solo').onclick=()=>{audio();if(room&&role)room.presence({role:null});solo=true;role=null;view='n';$('menu').hidden=true;go(1)};
+$('solo').onclick=()=>{audio();filmPrime();if(room&&role)room.presence({role:null});solo=true;role=null;view='n';$('menu').hidden=true;go(1)};
 $('swap').onclick=()=>{up();view=opp(view);sfx('peek');ui()};
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{audio();const t=b.dataset.r;sticker(t,view);out.react={i:tick(),t};touch()});
 $('show').onclick=()=>{if(stats.peeks<1||!mate)return;stats.peeks--;peekOut=6;out.peek={i:tick(),d:0};caption(role,'Showing '+NAME[opp(role)]+' your room.');touch();ui()};
@@ -303,7 +303,7 @@ $('note').onclick=()=>{const p=$('pad');p.hidden=!p.hidden;$('note').classList.r
 $('f').onsubmit=ev=>{ev.preventDefault();const t=$('msg').value.trim();if(!t)return;note(view,t);out.chat=[...out.chat.slice(-3),{i:tick(),t}];$('msg').value='';touch()};
 $('hint').onclick=()=>{if(!st)return;const h=HINT[st][view];caption(view,h[Math.min(hints,h.length-1)]);hints++};
 $('mute').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:.5;$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',muted)};
-try{const s=JSON.parse(sessionStorage.cin2||'null');if(s&&(s.code||'')===NET.code&&s.role&&s.st>0&&s.st<6){seq=s.seq||0;role=view=s.role;run=s.run;st=s.st;S=fresh(st);$('menu').hidden=true}}catch{}
+try{const s=JSON.parse(sessionStorage.cin2||'null');if(s&&(s.code||'')===NET.code&&s.role&&s.st>0&&s.st<6){seq=s.seq||0;role=view=s.role;run=s.run;filmDone=!!s.film||s.st>1||s.run>1;st=s.st;S=fresh(st);$('menu').hidden=true;if(!filmDone){trans=transMax;filmStart()}}}catch{}
 if(NET.hosted){$('invite').hidden=false;$('code').textContent=NET.code;const url=NET.link();$('copy').onclick=async()=>{const t=$('copy');try{await navigator.clipboard.writeText(url);t.textContent='Link copied'}catch{t.textContent=url}setTimeout(()=>t.textContent='Copy invite link',2500)};if(navigator.share){$('send').hidden=false;$('send').onclick=()=>navigator.share({title:'The Cinema',text:'Come solve a case with me',url}).catch(()=>{})}
  $('join').onsubmit=ev=>{ev.preventDefault();const c=NET.clean($('jc').value);if(c.length===6){location.hash=c}else $('jc').focus()}}
 ui();connect();requestAnimationFrame(frame);

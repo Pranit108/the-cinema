@@ -11,5 +11,5 @@ async function playScene(k){musWant=k;stopMusic(st===4?.05:.7);if(!k)return;try{
   for(const q in scenes)if(q!==k&&q!==SCENE[st+1])delete scenes[q];const nx=SCENE[st+1];if(nx)loadScene(nx).catch(()=>{delete scenes[nx]})}catch(e){console.warn('music',e);delete scenes[k];if(musFail++<3)setTimeout(()=>{musWant=''},4000)}}
 function tension(){const n=S.n,e=S.e;if(st===1)return trans>0?.2:tripped()?0:clamp((n.heat>25||n.lvl>5?.3:.08)+n.lvl/100*.6+(n.heat>90?.15:0),0,1);
  if(st===2)return e.hit.reduce((a,b)=>a+b,0)*.25;if(st===3)return trans>0?.1:clamp((e.tray?.4:.16)+(e.tray>1?.1:0)+(e.tray>2?.2:0)+n.light*.45,0,1);return 0}
-function musicTick(dt){if(!AM||(musT-=dt)>0)return;musT=.1;const k=SCENE[st]||'';if(k!==musWant)playScene(k);if(!MUS)return;const q=tension(),t=ac.currentTime,up=(r,v)=>r[1]<=r[0]?1:clamp((v-r[0])/(r[1]-r[0]),0,1);
+function musicTick(dt){if(!AM||(musT-=dt)>0)return;musT=.1;const k=film?'':SCENE[st]||'';if(k!==musWant)playScene(k);if(!MUS)return;const q=tension(),t=ac.currentTime,up=(r,v)=>r[1]<=r[0]?1:clamp((v-r[0])/(r[1]-r[0]),0,1);
  for(const l of MUS.L)if(l.def){let p=up(l.def.fadeIn||[0,0],q);if(l.def.fadeOut)p*=1-up(l.def.fadeOut,q);l.g.gain.setTargetAtTime(l.def.gain*Math.sin(p*Math.PI/2),t,.17)}}

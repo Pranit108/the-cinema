@@ -32,6 +32,7 @@ button.gold{background:#f2b33d;color:#2a0b1c}button.gold:hover:not(:disabled){ba
 #pad form{display:flex;gap:6px}#msg{flex:1;font:16px Figtree,sans-serif;min-height:44px;border:1px solid #a8895c;border-radius:6px;padding:0 8px;background:#fffaf0;color:#33201a}
 #credits{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:max-content;max-width:96%;font-size:13px;text-align:center;background:#160510d9;border-radius:8px;padding:2px 12px;z-index:1}#credits summary{cursor:pointer;min-height:32px;line-height:32px}#credits p{margin:0 0 4px}#credits a{color:#7fd6cf}
 @media(max-height:480px){header,footer{padding:3px 8px}header{font-size:14px}footer{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}footer button{flex:none;font-size:14px;min-height:40px}}
+#film{position:fixed;inset:0;z-index:5;background:#07030a;display:grid;place-items:center;transition:opacity .9s}#film.out{opacity:0;pointer-events:none}#fv{width:100%;height:100%;object-fit:contain;grid-area:1/1}#film>div{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;max-width:calc(100% - 32px)}#film button{background:#1d0714cc}#film button:hover{background:#6d1433}#fm{text-shadow:0 1px 6px #000}
 </style></head><body>
 <header class="play"><span id="goal"></span><span id="link" role="status"></span></header>
 <main id="main"><canvas id="c" aria-label="Game scene"></canvas>
@@ -46,5 +47,6 @@ button.gold{background:#f2b33d;color:#2a0b1c}button.gold:hover:not(:disabled){ba
 <p><a href="https://creativecommons.org/licenses/by/4.0/">Licence: CC BY 4.0</a></p></details>
 </main>
 <footer class="play"><button class="gold" id="swap" hidden>Switch room</button><button data-r="Look here!">Look here!</button><button data-r="Wait!">Wait!</button><button data-r="I'm stuck">I'm stuck</button><button data-r="♥" hidden aria-label="Send a heart">♥</button><button class="gold" id="show">Show me (3)</button><button id="note">Notepad</button><button id="hint">Hint</button><button id="mute" aria-pressed="false">Sound on</button></footer>
-<script src="vendor/mqtt.min.js"></script><script src="net.js"></script><script src="art.js"></script><script src="rooms.js"></script><script src="booth.js"></script><script src="lobby.js"></script><script src="music.js"></script><script src="game.js"></script>
+<div id="film" hidden><video id="fv" src="film/last-showing.mp4" preload="metadata" playsinline disablepictureinpicture aria-label="Opening film"></video><div><span id="fm" role="status"></span><button id="fs" hidden>Turn on sound</button><button id="skip">Skip film</button></div></div>
+<script src="vendor/mqtt.min.js"></script><script src="net.js"></script><script src="art.js"></script><script src="rooms.js"></script><script src="booth.js"></script><script src="lobby.js"></script><script src="music.js"></script><script src="film.js"></script><script src="game.js"></script>
 </body></html>
