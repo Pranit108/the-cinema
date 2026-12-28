@@ -1,7 +1,7 @@
 // The show before the first room: opening film, Start screen, then a short intro for each detective. Same step for both players.
 // Each player publishes f: k step, r ready, t position, x wants to move on (skip, or Start), d done.
 // While a film plays, whoever is ahead waits; nobody jumps.
-const INTROS=[]; // add the files here when they arrive, for example 'film/intro-nora.mp4'
+const INTROS=['film/intro-axel.mp4','film/intro-nora.mp4'];
 const SHOW=[{v:'film/opening-v4.mp4',n:'film'},{start:true},...INTROS.map(v=>({v,n:'intro'}))];
 let film=null,filmDone=false;
 const FV=document.getElementById('fv');
@@ -15,7 +15,8 @@ function filmPrime(){if(filmDone||film||FV.dataset.err)return;FV.volume=0;FV.pla
 function filmWanted(was){if(filmDone||run!==1||was>0)return false;if(solo)return true;const q=mate?.presence;return !q||!(q.st>0)||!!q.f&&!q.f.d}
 function filmStart(){$('film').hidden=false;$('film').classList.remove('out');filmStep(0)}
 function filmStep(k){film={k,r:false,on:false,x:false,go:0,w:0,held:0,free:false,pub:0,err:k===0&&!!FV.dataset.err};touch();const s=cur();$('fs').hidden=true;$('fv').hidden=!!s.start;$('ctl').hidden=!!s.start;$('startup').hidden=!s.start;
- if(s.start){FV.pause();film.r=true;const nx=SHOW[k+1];if(nx)fetch(nx.v).catch(()=>{});$('startbtn').disabled=false;$('startbtn').focus({preventScroll:true})}
+ const nx=SHOW[k+1];if(nx?.v)fetch(nx.v).then(r=>r.blob()).catch(()=>{}); // have the next clip ready
+ if(s.start){FV.pause();film.r=true;$('startbtn').disabled=false;$('startbtn').focus({preventScroll:true})}
  else{if(!FV.src.endsWith(s.v)){FV.src=s.v;FV.load()}FV.volume=.8;FV.muted=muted;$('skip').focus({preventScroll:true})}filmLabel()}
 function filmNext(){if(film.k+1<SHOW.length)filmStep(film.k+1);else filmEnd()}
 function filmEnd(cut){if(!film)return;film=null;filmDone=true;FV.pause();document.activeElement?.blur();save();touch();if(cut){$('film').hidden=true;return}
