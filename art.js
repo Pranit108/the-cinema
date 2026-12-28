@@ -28,7 +28,7 @@ function elis(g,x,y,s,t,mood='ok'){if(BOO)return puppet(g,BOO,'elis',300,965,x,y
   const b=Math.sin(t*1.1+2)>.985?.15:1;for(const e of[-13,13]){circ(g,e,-190,12,'#1a1f30');circ(g,e,-190,9.5,'#eafcff');g.fillStyle='#1a1f30';g.beginPath();g.ellipse(e+1,-190,3,(mood==='wow'?5:3.4)*b,0,0,TAU);g.fill()}
   line(g,[[-2,-191],[2,-191]],'#1a1f30',3);mood==='wow'?circ(g,0,-169,5,'#8a3a3a'):line(g,mood==='flat'?[[-6,-170],[6,-170]]:[[-7,-171],[0,-167],[8,-172]],'#8a3a3a',3);
   line(g,[[-28,-154],[-16,-145],[16,-145],[28,-154]],'#e8583f',7);circ(g,-29,-154,10,'#33212b');circ(g,29,-154,10,'#33212b')})}
-function cat(g,x,y,s,t,pose='sit',dir=1){g.save();g.translate(x,y);g.scale(s*dir,s);const c='#1a1220',w=pose==='walk'?Math.sin(t*12):0;
+function cat(g,x,y,s,t,pose='sit',dir=1){if(RM.corridor)return paintedCat(g,x,y,s,t,pose,dir);g.save();g.translate(x,y);g.scale(s*dir,s);const c='#1a1220',w=pose==='walk'?Math.sin(t*12):0;
   if(pose==='walk'){g.fillStyle=c;g.beginPath();g.ellipse(0,-42,46,21,0,0,TAU);g.fill();[-32,-20,22,34].forEach((l,i)=>line(g,[[l,-34],[l+w*(i%2?9:-9),-3]],c,9));line(g,[[-42,-48],[-66,-70],[-62,-94+w*4]],c,9);g.translate(48,-66)}
   else{poly(g,[[-34,0],[-26,-54],[-10,-76],[14,-76],[26,-40],[30,0]],c);line(g,[[-28,-6],[-54,-10],[-60,-34+Math.sin(t*3)*7]],c,10);g.translate(4,-88)}
   circ(g,0,0,24,c);poly(g,[[-23,-8],[-21,-38],[-4,-20]],c);poly(g,[[23,-8],[21,-38],[4,-20]],c);
@@ -37,7 +37,7 @@ function cat(g,x,y,s,t,pose='sit',dir=1){g.save();g.translate(x,y);g.scale(s*dir
 const kernel=(g,x,y,r,i)=>{const a=rnd(i)*6;circ(g,x+Math.cos(a)*r*.5,y+Math.sin(a)*r*.5,r*.7,'#e9c778');circ(g,x-r*.35,y,r*.68,'#fff3cf');circ(g,x+r*.35,y-r*.25,r*.68,'#fffaf0');circ(g,x,y+r*.35,r*.6,'#fff3cf')};
 
 // Stage props. Order: vase (body), globe (head), squashed crown (ears), cane (tail). Centred, unit = shadow radius.
-function prop(g,i,x,y,s,sh){at(g,x,y,s,()=>{const c=sh||['#2f8f9a','#5aa7d6','#f2b33d','#a5552e'][i],d=sh||['#1f6d78','#3b7fb0','#c98a1a','#7a3a1c'][i];
+function prop(g,i,x,y,s,sh){if(sh&&RM.shapes)return at(g,x,y,s,()=>{const p=RM.shapes[i];if(!p)return circ(g,0,0,58,sh);if(i<3){g.fillStyle=sh;g.fill(p)}else{g.strokeStyle=sh;g.lineWidth=20;g.lineCap='round';g.stroke(p)}});at(g,x,y,s,()=>{const c=sh||['#2f8f9a','#5aa7d6','#f2b33d','#a5552e'][i],d=sh||['#1f6d78','#3b7fb0','#c98a1a','#7a3a1c'][i];
   if(i===0){poly(g,[[-34,-84],[34,-84],[46,-40],[78,20],[84,62],[70,84],[-70,84],[-84,62],[-78,20],[-46,-40]],c);if(!sh){poly(g,[[10,-84],[34,-84],[46,-40],[78,20],[84,62],[70,84],[30,84]],d);line(g,[[-74,24],[76,24]],'#f2b33d',7)}}
   if(i===1){circ(g,0,0,58,c);if(!sh){poly(g,[[-30,-34],[4,-44],[10,-10],[-22,6]],'#4d9a4f');poly(g,[[12,8],[42,-4],[34,34],[14,38]],'#4d9a4f')}}
   if(i===2){poly(g,[[-50,26],[-52,-34],[-14,8],[14,8],[52,-34],[50,26]],c);if(!sh){rect(g,-50,12,100,14,d);circ(g,0,19,6,'#c4122f')}}
@@ -46,6 +46,7 @@ function prop(g,i,x,y,s,sh){at(g,x,y,s,()=>{const c=sh||['#2f8f9a','#5aa7d6','#f
 // The photo. k 0..1 = how far it has developed, z = zoom towards the coat belt.
 function photo(g,x,y,w,h,k,z=1,ring=0){g.save();rect(g,x,y,w,h,'#d9d2c4');g.beginPath();g.rect(x,y,w,h);g.clip();g.globalAlpha*=Math.min(1,k);
   g.translate(x+w/2,y+h/2);g.scale(w/600*z,w/600*z);g.translate(0,-30*(z-1)/Math.max(z,1));
+  if(RM.photo){const p=RM.photo.s;g.drawImage(p.photo.img,-300,-200,600,400);if(z>1.5){const b=p.photo_belt,o=g.globalAlpha;g.globalAlpha=o*Math.min(1,(z-1.5)/.5);g.drawImage(b.img,b.x,b.y,b.w,b.h);g.globalAlpha=o}if(ring){g.globalAlpha=ring;g.strokeStyle='#c4122f';g.lineWidth=3;g.beginPath();g.arc(32,20,15,0,TAU);g.stroke()}g.restore();return}
   rect(g,-400,-300,800,600,'#3a3a40');for(let i=0;i<7;i++){const q=-340+i*100;rect(g,q,-230+rnd(i)*50,92,330,i%2?'#26262b':'#2e2e34');for(let j=0;j<6;j++)if(rnd(i*9+j)>.6)rect(g,q+16+(j%2)*36,-150+(j>>1)*62,20,30,'#77736a')}
   poly(g,[[-400,90],[400,70],[400,300],[-400,300]],'#b8b5ae');glow(g,190,-110,150,'#ffffffaa');rect(g,186,-110,9,210,'#17171a');rect(g,172,-128,36,24,'#f3efe4',4);
   // the killer, from behind
