@@ -1,6 +1,6 @@
 # The Cinema
 
-A two-player co-op detective puzzle room for the browser. One of you is Nora in the lobby, the other is Elis in the projection booth.
+A two-player co-op detective puzzle room for the browser. One of you is Nora in the lobby, the other is Axel in the projection booth.
 
 **Play: https://pranit108.github.io/the-cinema/**
 

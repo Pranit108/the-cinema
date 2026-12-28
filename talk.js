@@ -1,5 +1,7 @@
 // Dialogue. One line at a time in its own strip, never over the puzzle, and every line is kept in the notepad.
-const SPK={n:['Nora:','n'],e:['Elis:','e'],hint:['Hint:','h'],info:['','h']};
+// The detectives' names. Change them here and they change everywhere in the game.
+const NAME={n:'Nora',e:'Axel'};document.querySelectorAll('[data-name]').forEach(x=>x.textContent=NAME[x.dataset.name]);
+const SPK={n:[NAME.n+':','n'],e:[NAME.e+':','e'],hint:['Hint:','h'],info:['','h']};
 const words=t=>t.split(/\s+/).length,readMin=t=>Math.max(2.8,1.2+words(t)*.36),readFull=t=>Math.max(5.5,2.8+words(t)*.62);
 const talkBox=document.getElementById('talk'),talkLog=document.getElementById('log');
 let spk=null,queue=[],introAt=0,introWait=0,okd='';
@@ -10,12 +12,17 @@ const STORY=['mid','hi','vent0','two','three','story'],URGENT=['light','jump','t
 function caption(w,t,key,quiet){if(!t)return;if(!quiet)logLine(w,t);const c={w,t,key,a:0,q:0};
  if(w==='hint'||w==='info'||URGENT.includes(key)){queue=queue.filter(q=>q.w!==w||STORY.includes(q.key));queue.unshift(c);if(spk&&(w==='hint'||w==='info'||!STORY.includes(spk.key)))spk.cut=true}else queue.push(c)}
 function talkClear(){spk=null;queue=[];talkBox.replaceChildren()}
-function talkTick(dt){if(trans>0||film){return}
+function talkTick(dt){if(trans>0||film)return;mouth(dt);
  for(const q of queue)q.q+=dt;queue=queue.filter(q=>q.q<7||STORY.includes(q.key)||q.w==='hint');
  if(spk){spk.a+=dt;const next=queue.length&&(spk.a>readMin(spk.t)||spk.cut&&spk.a>1);if(!next&&spk.a<readFull(spk.t))return;if(!next){spk=null;talkBox.classList.add('gone');return}}
  if(!queue.length)return;const had=!!spk;spk=queue.shift();const old=talkBox.lastElementChild;if(!had)talkBox.replaceChildren();else if(old){old.className='was';while(talkBox.children.length>1)talkBox.firstChild.remove()}
  talkBox.classList.remove('gone');const p=document.createElement('p');p.append(lineEl('span',spk.w,spk.t,spk.key==='note'));p.className='now';p.dataset.w=spk.w;if(spk.w==='n'||spk.w==='e')p.prepend(face(spk.w));talkBox.append(p)}
-function face(w){const c=document.createElement('canvas');c.width=c.height=128;c.setAttribute('aria-hidden','true');const g=c.getContext('2d');g.fillStyle=w==='n'?'#5a1a1c':'#12306a';g.fillRect(0,0,128,128);(w==='n'?nora:elis)(g,64,64+(w==='n'?230:234)*1.5,1.5,.6,'ok');return c}
+// Axel has drawn face pictures; Nora's face is a close-up of her figure until she gets the same.
+const FACES={};for(const n of['calm','talk1','talk2'])(FACES[n]=new Image()).src=`art/faces/axel_${n}.webp`;
+function drawFace(c,w,talking){const g=c.getContext('2d');g.fillStyle=w==='n'?'#5a1a1c':'#1c4a9c';g.fillRect(0,0,128,128);const f=FACES[talking?['talk1','calm','talk2','calm'][Math.floor(T*7)%4]:'calm'];
+ if(w==='e'&&f.complete&&f.naturalWidth){g.save();g.translate(128,0);g.scale(-1,1);g.drawImage(f,0,0,128,128);g.restore()}else(w==='n'?nora:elis)(g,64,64+(w==='n'?230:234)*1.5,1.5,T,'ok')}
+function face(w){const c=document.createElement('canvas');c.width=c.height=128;c.setAttribute('aria-hidden','true');drawFace(c,w,true);return c}
+let mouthT=0;function mouth(dt){if(!spk||(mouthT-=dt)>0)return;mouthT=.1;const c=talkBox.querySelector('.now canvas');if(c)drawFace(c,spk.w,spk.a<Math.min(3.2,words(spk.t)*.3))}
 
 /* the talk between rooms: waits until both players have had time to read it, or have tapped */
 const introLen=s=>1+INTRO[s].l.reduce((a,[,t])=>a+readMin(t)+.8,0)+1;

@@ -1,7 +1,7 @@
 // The Cinema: puzzles, two-player link and feel. World is 1920 x 1080. Placeholder art is in art.js.
 // Each player owns part of the state and publishes it as presence: S.n is Nora's, S.e is Elis's.
 const W=1920,H=1080,$=i=>document.getElementById(i),cv=$('c'),ctx=cv.getContext('2d');
-const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k,opp=r=>r==='n'?'e':'n',NAME={n:'Nora',e:'Elis'};
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),lerp=(a,b,k)=>a+(b-a)*k,opp=r=>r==='n'?'e':'n';
 const R=(v,d=2)=>+v.toFixed(d);
 
 /* ---------- state ---------- */
@@ -76,13 +76,13 @@ const INTRO=[null,
  {h:'The darkroom',l:[['e','We made a cat.'],['n','And a door opened. I have questions for the architect.']]},
  {h:'',l:[]},{h:'',l:[]}];
 const GOAL=[null,
- {n:'There’s a key on the high shelf. The popcorn machine is the only thing that works.',e:'You control the cinema’s power and can see the heat. Nora has the crank.'},
+ {n:'There’s a key on the high shelf. The popcorn machine is the only thing that works.',e:'You control the cinema’s power and can see the heat. '+NAME.n+' has the crank.'},
  {n:'Elis can see the shadows. You can only move the props, and that light is in your eyes.',e:'Fill the dotted outline with shadows. You aim the light, Nora moves the props.'},
  {n:'Keep the light out of the darkroom. Watch the window, the door and the cat.',e:'Develop the film: rock each tray, then move on at the right moment. Cover it if light gets in.'},
  {n:'Hold the photo together.',e:'Hold the photo together.'},{n:'',e:''}];
 const HINT=[null,
- {n:['Those street doors are letting your popcorn out.','Keep the crank turning, steady. Ask Elis where the needle is.','A tidy bucket won’t reach that shelf. You need far too much popcorn.'],e:['More power means more heat. Cranking cools it down.','The label says “Do not”. When has that ever stopped anyone?','Keep the needle in “Do not” while Nora cranks. If she stops, turn it down fast.']},
- {n:['You’re facing the seats, so your left is Elis’s right.','Dragging a prop towards you makes its shadow smaller.','The vase is a body. The crown could be ears.'],e:['Too big? Ask Nora to pull it towards herself, away from the light.','Try the light a little up and to the right of the middle.','Body: vase. Head: globe. Ears: crown. Tail: walking stick.']},
+ {n:['Those street doors are letting your popcorn out.','Keep the crank turning, steady. Ask '+NAME.e+' where the needle is.','A tidy bucket won’t reach that shelf. You need far too much popcorn.'],e:['More power means more heat. Cranking cools it down.','The label says “Do not”. When has that ever stopped anyone?','Keep the needle in “Do not” while Nora cranks. If she stops, turn it down fast.']},
+ {n:['You’re facing the seats, so your left is '+NAME.e+'’s right.','Dragging a prop towards you makes its shadow smaller.','The vase is a body. The crown could be ears.'],e:['Too big? Ask Nora to pull it towards herself, away from the light.','Try the light a little up and to the right of the middle.','Body: vase. Head: globe. Ears: crown. Tail: walking stick.']},
  {n:['Tap the floor to toss popcorn. The cat always follows food.','Shut the blind when you hear the tram bell. It won’t stay shut.','Cat not in sight? It’s in the vent. Toss popcorn next to the crate.'],e:['Drag side to side on a tray to rock it.','Move the film on when the ring turns gold.','Light coming in? Hold the lid until it’s dark again.']},
  {n:['Press and hold on the photo, both of you.'],e:['Press and hold on the photo, both of you.']},{n:[''],e:['']}];
 function go(s,quiet){const was=st;st=s;S=fresh(s);stageT=0;hints=0;D=disp();drag=null;said={};if(s===1)Object.assign(stats,{trips:0,cat:0,sheets:0,peeks:3,time:0});
@@ -106,7 +106,7 @@ function sim(dt){
  if(st===1){
   if(plays('n')){n.c=R(Math.min(11,lerp(n.c,crankA/dt,1-Math.exp(-dt*5))),2);crankA=0;
    const pw=tripped()?0:e.pw,target=pw*14-n.c*6;n.heat=clamp(n.heat+(target-n.heat)*.5*dt*(target>n.heat?slow:1),0,104);
-   if(n.heat>=100&&!tripped()){n.trips=Math.max(n.trips,e.rst)+1;stats.trips++;n.heat=55;fx('n','fuse_blow');fx('n','pop_burst');say('n','Elis. It’s very dark, and it smells of burnt butter.','trip')}
+   if(n.heat>=100&&!tripped()){n.trips=Math.max(n.trips,e.rst)+1;stats.trips++;n.heat=55;fx('n','fuse_blow');fx('n','pop_burst');say('n',NAME.e+'. It’s very dark, and it smells of burnt butter.','trip')}
    const on=n.c>1.2;let v=-.35;if(on&&n.heat>70)v=n.c*(n.heat-55)*.031;else if(on&&n.heat>28&&n.lvl<12)v=1.4;
    if(n.door)v-=Math.max(0,n.lvl-14)*.6;n.lvl=clamp(n.lvl+v*dt,0,100);
    if(n.door&&n.lvl>16)say('n','It’s all rolling out into the street. A dog is thrilled.','roll');
