@@ -24,7 +24,7 @@ function filmPlay(){film.on=true;FV.play().catch(e=>{if(!film||e.name!=='NotAllo
 const put=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
 function filmLabel(){const f=mateFilm(),him=NAME[opp(role)],two=!solo&&mate;
  if(cur().start){for(const r of['n','e']){const ok=solo||r===role?film.x:!!f?.x||f?.k>film.k,here=solo||r===role||two;$('p'+r).classList.toggle('ready',ok);put('r'+r,ok?'Ready':here?'Not ready yet':'Dropped out');startFace(r,ok)}
-  put('startbtn',!film.x?'Start':two||solo?`Waiting for ${him}…`:`Waiting for ${him} to come back…`);$('startbtn').disabled=film.x;return}
+  put('startbtn',!film.x?'Start':solo||two&&f?.x?'Starting…':two?`Waiting for ${him}…`:`Waiting for ${him} to come back…`);$('startbtn').disabled=film.x;return}
  const n=cur().n;put('skip',!two?'Skip '+n:film.x&&!f?.x?`Skip ${n} (1 of 2)`:f?.x&&!film.x?`${him} wants to skip. Skip?`:'Skip '+n);$('skip').setAttribute('aria-pressed',film.x);
  put('fm',film.err&&two?`The ${n} couldn’t load here. ${him} is still watching.`:film.x&&two&&!f?.x?`Waiting for ${him} to skip too.`:!film.r?`Loading the ${n}…`:!film.on||film.held>1.5?!solo?`Waiting for ${him}…`:'':'')}
 function startFace(r,ok){const g=$('c'+r).getContext('2d');g.clearRect(0,0,360,460);(r==='n'?nora:elis)(g,180,440,1.55,T,ok?'wow':'ok')}

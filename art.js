@@ -62,5 +62,5 @@ function photo(g,x,y,w,h,k,z=1,ring=0){g.save();rect(g,x,y,w,h,'#d9d2c4');g.begi
 
 // The painted detectives, once their sprites are in: drawn from the lobby and booth parts at any size
 function puppet(g,L,n,fx,fy,x,y,s,t,mood){const by=Math.sin(t*1.6)*1.5,put=(k,dy=0,r=0)=>{const m=L.s[n+'_'+k];if(!m)return;const p=m.pivot||[0,0];g.save();g.translate(p[0],p[1]+dy);g.rotate(r);g.drawImage(m.img,m.x-p[0],m.y-p[1],m.w,m.h);g.restore()};
- g.save();g.translate(x,y);g.scale(s,s);g.translate(-fx,-fy);put('shadow');put('legs');put('body',by*.35);const blink=Math.sin(t*1.3+fx)>.985,head=blink?'head_blink':mood==='wow'&&L.s[n+'_head_wow']?'head_wow':n==='nora'&&mood!=='flat'?'head_look_right':'head';
- if(n==='nora')put('arm',by);put(head,by,Math.sin(t*.8)*.015);put(n==='nora'?'scarf':'headphones',by*.9);if(n==='elis')put('arm',by*.7);g.restore()}
+ g.save();g.translate(x,y);g.scale(s,s);g.translate(-fx,-fy);put('shadow');put('legs');put('body',by*.35);const blink=Math.sin(t*1.3+fx)>.985,head=blink?'head_blink':mood==='wow'&&L.s[n+'_head_wow']?'head_wow':mood==='flat'&&L.s[n+'_head_flat']?'head_flat':n==='nora'&&mood!=='flat'?'head_look_right':'head',up=n==='nora'&&mood==='wow'&&(trans>0||film)&&L.s.nora_arm_up; // hand to her headphones on the Start screen and between rooms, where she isn't holding the torch beam
+ if(n==='nora'&&!up)put('arm',by);put(head,by,Math.sin(t*.8)*.015);put(n==='nora'?'scarf':'headphones',by*.9);if(up)put('arm_up',by);if(n==='elis')put('arm',by*.7);g.restore()}
